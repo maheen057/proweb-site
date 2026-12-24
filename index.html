@@ -1,213 +1,691 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Personal Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-gray-100 text-gray-800">
-    <!-- Navigation Bar -->
-    <nav class="bg-white shadow fixed w-full z-10">
-      <div
-        class="container mx-auto px-4 py-4 flex justify-between items-center"
-      >
-        <h1 class="text-2xl font-bold">MyPortfolio</h1>
-        <ul class="flex space-x-6">
-          <li><a href="#home" class="hover:text-blue-500">Home</a></li>
-          <li><a href="#about" class="hover:text-blue-500">About</a></li>
-          <li><a href="#projects" class="hover:text-blue-500">Projects</a></li>
-          <li><a href="#contact" class="hover:text-blue-500">Contact</a></li>
-        </ul>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Maheen S Badeghar | Portfolio</title>
+  <meta name="description" content="Portfolio of Maheen S Badeghar - Computer Science Engineer, AI and Data Science enthusiast, and developer." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: "#080d1a",
+            panel: "#111a2e",
+            accent: "#22d3ee",
+            violet: "#a78bfa"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #080d1a;
+      color: #e5e7eb;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #22d3ee, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass {
+      background: rgba(17, 26, 46, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      backdrop-filter: blur(14px);
+    }
+
+    .project-card {
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(34, 211, 238, .55);
+      box-shadow: 0 15px 40px rgba(34, 211, 238, .08);
+    }
+
+    .contact-input {
+      width: 100%;
+      padding: 13px 15px;
+      background: #080d1a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: white;
+      outline: none;
+      transition: border-color .2s ease;
+    }
+
+    .contact-input:focus {
+      border-color: #22d3ee;
+    }
+
+    .contact-input::placeholder {
+      color: #64748b;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .section-heading span {
+      color: #22d3ee;
+    }
+
+    .nav-link {
+      transition: color .2s ease;
+    }
+
+    .nav-link:hover {
+      color: #22d3ee;
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50 glass">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="text-2xl font-extrabold gradient-text">
+        Maheen<span class="text-white">.</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </div>
+
+      <a href="#contact" class="hidden md:inline-block px-5 py-2 rounded-full bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">
+        Let's Talk
+      </a>
+
+      <button id="menuBtn" class="md:hidden text-2xl text-cyan-300" aria-label="Open navigation menu" aria-expanded="false">
+        ☰
+      </button>
     </nav>
 
-    <!-- Home Section -->
-    <section
-      id="home"
-      class="pt-24 pb-16 bg-gradient-to-r from-blue-500 to-purple-600 text-white"
-    >
-      <div class="container mx-auto flex flex-col items-center text-center">
-        <img
-          src="MyPhoto.jpg"
-          alt="Profile"
-          class="w-32 h-32 rounded-full border-4 border-white mb-4"
-        />
-        <h2 class="text-4xl font-bold mb-2">MAHEEN S BADEGHAR</h2>
-        <p class="text-xl mb-4">Frontend Web Developer</p>
-        <p class="italic mb-6">
-          "Code is like humor. When you have to explain it, it’s bad."
-        </p>
-        <a
-          href="resume.pdf"
-          download
-          class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-full hover:bg-gray-200 transition"
-          >Download Resume</a
-        >
-      </div>
-    </section>
-
-    <!-- About Me Section -->
-    <section id="about" class="py-16 bg-gray-100">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-8">About Me</h2>
-        <div class="flex flex-col md:flex-row gap-8">
-          <!-- About Text -->
-          <div class="md:w-1/2 bg-white p-6 rounded-lg shadow">
-            <p class="mb-4">
-              I am a passionate web developer with experience in building
-              responsive and user-friendly websites. I enjoy learning new
-              technologies and constantly improving my skills.
-            </p>
-            <p>
-              My goal is to work on innovative projects that challenge me and
-              help me grow as a developer.
-            </p>
-          </div>
-
-          <!-- Skills and Timeline -->
-          <div class="md:w-1/2">
-            <div class="bg-white p-6 rounded-lg shadow mb-6">
-              <h3 class="text-xl font-semibold mb-4">Skills</h3>
-              <ul class="list-disc list-inside space-y-2">
-                <li>HTML5 & CSS3</li>
-                <li>JavaScript</li>
-                <li>Tailwind CSS</li>
-                <li>Git & GitHub</li>
-              </ul>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow">
-              <h3 class="text-xl font-semibold mb-4">Education</h3>
-              <ul class="space-y-2">
-                <li>
-                  <strong>B.E. Computer Science</strong> - 2025 (Jain College Of
-                  Engineering And Technology Hubballi)
-                </li>
-                <li>
-                  <strong>Web Development Course</strong> - 2025 (Online
-                  Bootcamp)
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 bg-white">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-8">Projects</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <!-- Project Card -->
-          <div
-            class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg hover:scale-105 transition"
-          >
-            <img
-              src="images/project1.jpg"
-              alt="Project 1"
-              class="mb-4 rounded-lg"
-            />
-            <h3 class="text-xl font-semibold mb-2">Portfolio Website</h3>
-            <p class="mb-2">
-              A personal portfolio to showcase my work and skills. Built with
-              HTML & Tailwind.
-            </p>
-            <a href="#" class="text-blue-500 hover:underline">View on GitHub</a>
-          </div>
-
-          <!-- Project Card -->
-          <div
-            class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg hover:scale-105 transition"
-          >
-            <img
-              src="images/project2.jpg"
-              alt="Project 2"
-              class="mb-4 rounded-lg"
-            />
-            <h3 class="text-xl font-semibold mb-2">Weather App</h3>
-            <p class="mb-2">
-              A simple weather application using HTML, CSS, JS, and API
-              integration.
-            </p>
-            <a href="#" class="text-blue-500 hover:underline">View on GitHub</a>
-          </div>
-
-          <!-- Project Card -->
-          <div
-            class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg hover:scale-105 transition"
-          >
-            <img
-              src="images/project3.jpg"
-              alt="Project 3"
-              class="mb-4 rounded-lg"
-            />
-            <h3 class="text-xl font-semibold mb-2">To-Do List App</h3>
-            <p class="mb-2">
-              A task management tool to add, delete, and track daily tasks.
-            </p>
-            <a href="#" class="text-blue-500 hover:underline">View on GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-gray-100">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-8">Contact Me</h2>
-        <form class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow">
-          <div class="mb-4">
-            <label class="block mb-2 font-semibold">Name</label>
-            <input
-              type="text"
-              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div class="mb-4">
-            <label class="block mb-2 font-semibold">Email</label>
-            <input
-              type="email"
-              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div class="mb-4">
-            <label class="block mb-2 font-semibold">Message</label>
-            <textarea
-              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            ></textarea>
-          </div>
-          <button
-            type="submit"
-            class="bg-blue-500 text-white px-6 py-3 rounded-full hover:bg-blue-600 transition"
-          >
-            Send Message
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <div class="flex space-x-4 mt-6">
-      <a href="#"
-        ><img src="fc.png" alt="Facebook" class="w-6"
-      /></a>
-      <a href="#"
-        ><img src="twt.png" alt="Twitter" class="w-6"
-      /></a>
-      <a href="#"
-        ><img src="idm.jpg" alt="LinkedIn" class="w-6"
-      /></a>
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-5 space-y-4 text-slate-300">
+      <a href="#home" class="block mobile-link">Home</a>
+      <a href="#about" class="block mobile-link">About</a>
+      <a href="#skills" class="block mobile-link">Skills</a>
+      <a href="#projects" class="block mobile-link">Projects</a>
+      <a href="#education" class="block mobile-link">Education</a>
+      <a href="#contact" class="block mobile-link">Contact</a>
     </div>
-  </div>
-</section>
+  </header>
 
-    <!-- Footer -->
-    <footer class="bg-white py-6 text-center shadow mt-8">
-      <p>
-        © 2025 MAHEEN S BADEGHAR | Follow me:
-        <a href="#" class="text-blue-500 ml-2">LinkedIn</a> |
-        <a href="#" class="text-blue-500 ml-2">GitHub</a>
+
+  <!-- HERO -->
+  <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-6 relative overflow-hidden">
+    <div class="absolute w-80 h-80 bg-cyan-500/10 blur-3xl rounded-full -top-20 -left-20"></div>
+    <div class="absolute w-96 h-96 bg-violet-500/10 blur-3xl rounded-full bottom-0 right-0"></div>
+
+    <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-14 items-center relative z-10">
+
+      <div>
+        <p class="text-cyan-300 font-semibold tracking-widest uppercase text-sm mb-5">
+          Hello, welcome to my portfolio
+        </p>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-5">
+          Hi, I'm <span class="gradient-text">Maheen S Badeghar</span>
+        </h1>
+
+        <h2 class="text-xl sm:text-2xl text-slate-300 font-semibold mb-6">
+          Computer Science Engineer
+        </h2>
+
+        <p class="text-slate-400 leading-8 max-w-xl mb-8">
+          I am passionate about Artificial Intelligence, Data Science and Software Development.
+          I enjoy building practical projects, exploring new technologies and turning ideas into useful solutions.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-8">
+          <a href="#projects" class="px-7 py-3 rounded-full bg-cyan-400 text-slate-950 font-bold hover:bg-cyan-300 transition">
+            Explore Projects →
+          </a>
+
+          <a href="#contact" class="px-7 py-3 rounded-full border border-slate-600 text-white font-semibold hover:border-cyan-400 hover:text-cyan-300 transition">
+            Contact Me
+          </a>
+
+          <a href="https://www.linkedin.com/in/maheen-badeghar-3b465a428/"
+             target="_blank" rel="noopener noreferrer"
+             class="px-7 py-3 rounded-full border border-violet-400 text-violet-300 font-semibold hover:bg-violet-400 hover:text-slate-950 transition">
+            LinkedIn ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-sm text-slate-400">
+          <span>✦ AI & Data Science</span>
+          <span>✦ Web Development</span>
+          <span>✦ Problem Solving</span>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500 blur-xl opacity-20"></div>
+
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-cyan-400 to-violet-500">
+            <img
+              src="./pwp.jpeg"
+              alt="Maheen S Badeghar"
+              class="w-full h-full object-cover rounded-full border-4 border-dark"
+            />
+          </div>
+
+          <div class="absolute -bottom-4 -right-6 glass rounded-xl px-5 py-3">
+            <p class="text-cyan-300 font-bold">Developer</p>
+            <p class="text-xs text-slate-400">Always learning & building</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-cyan-300 uppercase tracking-widest text-sm mb-3">Get to know me</p>
+        <h2 class="section-heading">About <span>Me</span></h2>
+      </div>
+
+      <div class="glass rounded-3xl p-8 md:p-12">
+        <p class="text-slate-300 leading-8 text-lg mb-6">
+          I am a Computer Science Engineering student with a strong interest in
+          Artificial Intelligence, Machine Learning, Data Science and Web Development.
+        </p>
+
+        <p class="text-slate-400 leading-8 mb-6">
+          I have worked on projects involving machine learning models, data analysis,
+          web applications, APIs and full-stack development. I enjoy understanding
+          real-world problems and developing technology-based solutions.
+        </p>
+
+        <p class="text-slate-400 leading-8">
+          My goal is to continuously improve my technical skills, gain practical
+          industry experience and contribute to meaningful projects.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-24 px-6 bg-slate-900/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-cyan-300 uppercase tracking-widest text-sm mb-3">What I work with</p>
+        <h2 class="section-heading">Technical <span>Skills</span></h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="glass rounded-2xl p-7">
+          <div class="text-3xl mb-4">💻</div>
+          <h3 class="text-xl font-bold mb-4 text-white">Programming</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-7">
+          <div class="text-3xl mb-4">🤖</div>
+          <h3 class="text-xl font-bold mb-4 text-white">AI & Data Science</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">TensorFlow</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Scikit-learn</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-7">
+          <div class="text-3xl mb-4">🌐</div>
+          <h3 class="text-xl font-bold mb-4 text-white">Web Development</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Node.js</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-7">
+          <div class="text-3xl mb-4">🗄️</div>
+          <h3 class="text-xl font-bold mb-4 text-white">Databases</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">SQLite</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-7">
+          <div class="text-3xl mb-4">⚙️</div>
+          <h3 class="text-xl font-bold mb-4 text-white">Tools & Platforms</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Google Colab</span>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-7">
+          <div class="text-3xl mb-4">📊</div>
+          <h3 class="text-xl font-bold mb-4 text-white">Other Areas</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Data Analysis</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">Data Visualization</span>
+            <span class="skill-tag">Problem Solving</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-cyan-300 uppercase tracking-widest text-sm mb-3">What I've built</p>
+        <h2 class="section-heading">My <span>Projects</span></h2>
+        <p class="text-slate-400 mt-4">A selection of projects showcasing my technical interests and development experience.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">🛰️</div>
+          <span class="text-xs text-cyan-300 font-bold uppercase tracking-wider mb-2">Featured Project</span>
+          <h3 class="text-xl font-bold text-white mb-3">VYOMA – Space Situational Awareness</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A space-debris monitoring and analysis platform featuring orbital visualization,
+            satellite tracking and conjunction screening research tools.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Three.js</span>
+            <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">Python</span>
+          </div>
+          <a href="https://github.com/maheen057/MAJOR-ROJECT" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">☁️</div>
+          <h3 class="text-xl font-bold text-white mb-3">CloudAttend</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A cloud-based attendance management application designed to support attendance
+            tracking, role-based dashboards and analytics.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Django</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">AWS</span>
+          </div>
+          <a href="https://github.com/maheen057/Attendance_system" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">🐱</div>
+          <h3 class="text-xl font-bold text-white mb-3">Cat & Dog Classifier</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            An image classification project using a convolutional neural network
+            to identify images of cats and dogs.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">CNN</span>
+            <span class="tech-tag">TensorFlow</span>
+          </div>
+          <a href="https://github.com/maheen057/Cat-Dog-Classifier" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 4 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">📈</div>
+          <h3 class="text-xl font-bold text-white mb-3">Sentiment Analysis Dashboard</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A dashboard for exploring text sentiment and presenting data analysis
+            through an interactive interface.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+          <a href="https://github.com/maheen057/CodeAlpha_task3" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 5 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">📚</div>
+          <h3 class="text-xl font-bold text-white mb-3">Books Data Scraping & Analysis</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A Python project focused on collecting book information from a website,
+            processing the data and exploring insights.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Web Scraping</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+          <a href="https://github.com/maheen057/CodeAlpha_task1" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 6 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">❤️</div>
+          <h3 class="text-xl font-bold text-white mb-3">Heart Failure Prediction</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A machine learning project exploring heart failure prediction
+            using patient data and a Random Forest model.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Machine Learning</span>
+            <span class="tech-tag">Random Forest</span>
+          </div>
+          <a href="https://github.com/maheen057/HeartFailurePrediction" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 7 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">💊</div>
+          <h3 class="text-xl font-bold text-white mb-3">Medicine Recommendation System</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A machine learning-based project exploring symptom-based predictions
+            and health-related recommendation outputs.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Machine Learning</span>
+          </div>
+          <a href="https://github.com/maheen057/MRS" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 8 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">🛒</div>
+          <h3 class="text-xl font-bold text-white mb-3">Flipkart Clone</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            An e-commerce frontend project inspired by an online shopping
+            experience, with product-focused interface components.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Tailwind CSS</span>
+          </div>
+          <a href="https://github.com/maheen057/Flipkart-Clone" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+        <!-- PROJECT 9 -->
+        <article class="project-card glass rounded-2xl p-7 flex flex-col">
+          <div class="text-4xl mb-5">⚡</div>
+          <h3 class="text-xl font-bold text-white mb-3">Task Manager API</h3>
+          <p class="text-slate-400 leading-7 text-sm flex-grow">
+            A REST API project designed for task management and backend
+            operations using a Node.js-based stack.
+          </p>
+          <div class="flex flex-wrap gap-2 my-5">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express</span>
+            <span class="tech-tag">MongoDB</span>
+          </div>
+          <a href="https://github.com/maheen057/task-manager-api." target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-white">View on GitHub ↗</a>
+        </article>
+
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="https://github.com/maheen057?tab=repositories"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-block px-8 py-3 rounded-full border border-cyan-400 text-cyan-300 font-bold hover:bg-cyan-400 hover:text-slate-950 transition">
+          Explore All GitHub Repositories ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EDUCATION -->
+  <section id="education" class="py-24 px-6 bg-slate-900/30">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-cyan-300 uppercase tracking-widest text-sm mb-3">My academic journey</p>
+        <h2 class="section-heading">My <span>Education</span></h2>
+      </div>
+
+      <div class="glass rounded-2xl p-8 md:p-10 border-l-4 border-cyan-400">
+        <p class="text-cyan-300 font-semibold text-sm mb-3">Computer Science Engineering</p>
+        <h3 class="text-2xl font-bold text-white mb-3">Bachelor of Engineering</h3>
+        <p class="text-slate-400 leading-7">
+          Currently pursuing Computer Science Engineering.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-cyan-300 uppercase tracking-widest text-sm mb-3">Let's connect</p>
+        <h2 class="section-heading">Get In <span>Touch</span></h2>
+        <p class="text-slate-400 mt-4 max-w-xl mx-auto">
+          Have an opportunity, project idea or collaboration in mind?
+          I'd be happy to hear from you.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+
+        <!-- CONTACT DETAILS -->
+        <div class="glass rounded-3xl p-8 md:p-10">
+          <h3 class="text-2xl font-bold text-white mb-4">Let's talk about your idea.</h3>
+
+          <p class="text-slate-400 leading-7 mb-9">
+            Feel free to reach out for internships, opportunities,
+            collaborations or technology-related discussions.
+          </p>
+
+          <div class="space-y-7">
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-xl">✉️</div>
+              <div>
+                <p class="text-slate-500 text-sm">Email</p>
+                <a href="mailto:maheenbadeghar@gmail.com" class="text-white hover:text-cyan-300 break-all">
+                  maheenbadeghar@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center text-xl">💻</div>
+              <div>
+                <p class="text-slate-500 text-sm">GitHub</p>
+                <a href="https://github.com/maheen057" target="_blank" rel="noopener noreferrer" class="text-white hover:text-cyan-300">
+                  github.com/maheen057 ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-violet-400/10 flex items-center justify-center text-xl">🔗</div>
+              <div>
+                <p class="text-slate-500 text-sm">LinkedIn</p>
+                <a href="https://www.linkedin.com/in/maheen-badeghar-3b465a428/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-cyan-300">
+                  Connect on LinkedIn ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-violet-400/10 flex items-center justify-center text-xl">📸</div>
+              <div>
+                <p class="text-slate-500 text-sm">Instagram</p>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-cyan-300">
+                  Instagram ↗
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- CONTACT FORM -->
+        <div class="glass rounded-3xl p-8 md:p-10">
+          <h3 class="text-2xl font-bold text-white mb-7">Send Me a Message</h3>
+
+          <form action="https://formsubmit.co/maheenbadeghar@gmail.com" method="POST" class="space-y-5">
+
+            <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none">
+
+            <div>
+              <label for="name" class="block text-sm text-slate-300 mb-2">Your Name</label>
+              <input id="name" type="text" name="name" placeholder="Enter your name" class="contact-input" required>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm text-slate-300 mb-2">Your Email</label>
+              <input id="email" type="email" name="email" placeholder="Enter your email" class="contact-input" required>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-sm text-slate-300 mb-2">Subject</label>
+              <input id="subject" type="text" name="subject" placeholder="What is this about?" class="contact-input" required>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm text-slate-300 mb-2">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message..." class="contact-input resize-none" required></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-cyan-400 text-slate-950 font-bold hover:bg-cyan-300 transition">
+              Send Message →
+            </button>
+
+            <p class="text-xs text-slate-500 text-center">
+              Your message will be sent through the FormSubmit email service.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 px-6 py-9">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+
+      <div>
+        <a href="#home" class="text-xl font-extrabold gradient-text">Maheen.</a>
+        <p class="text-slate-500 text-sm mt-2">Building, learning and growing.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-5 text-sm text-slate-400">
+        <a href="https://github.com/maheen057" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/maheen-badeghar-3b465a428/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300">LinkedIn ↗</a>
+        <a href="mailto:maheenbadeghar@gmail.com" class="hover:text-cyan-300">Email ↗</a>
+      </div>
+
+      <p class="text-slate-500 text-sm">
+        © <span id="year"></span> Maheen S Badeghar.
       </p>
-    </footer>
-  </body>
+
+    </div>
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      menuBtn.setAttribute("aria-expanded", String(!isHidden));
+      menuBtn.textContent = isHidden ? "☰" : "✕";
+    });
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Automatic copyright year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <style>
+    .skill-tag {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, .08);
+      border: 1px solid rgba(34, 211, 238, .2);
+      color: #a5f3fc;
+      font-size: 12px;
+    }
+
+    .tech-tag {
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, .1);
+      color: #cbd5e1;
+      font-size: 11px;
+    }
+  </style>
+
+</body>
 </html>
